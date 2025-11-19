@@ -1,0 +1,30 @@
+/* Simple glow, card, and subtle transitions */
+:root{
+  --card-bg: #ffffff;
+  --card-shadow: 0 6px 20px rgba(2,6,23,0.08);
+}
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.12);
+}
+.glow {
+  position: relative;
+  overflow: hidden;
+}
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(120deg, rgba(99,102,241,0.08), rgba(99,102,241,0.02));
+  z-index: -1;
+  filter: blur(18px);
+}
+.counter {
+  transition: transform 400ms cubic-bezier(.2,.9,.2,1);
+}
